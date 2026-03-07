@@ -4,41 +4,54 @@ const passwordInput = document.getElementById("password");
 const checkbox = document.getElementById("checkbox");
 const existingBtn = document.getElementById("existing");
 
-/* Check if credentials already exist */
-window.addEventListener("load", () => {
-  const savedUsername = localStorage.getItem("username");
-  const savedPassword = localStorage.getItem("password");
+/* Check saved credentials on page load */
+window.onload = function () {
 
-  if (savedUsername && savedPassword) {
-    existingBtn.style.display = "inline-block";
-  }
-});
+const savedUsername = localStorage.getItem("username");
+const savedPassword = localStorage.getItem("password");
 
-/* Form submission */
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
+if(savedUsername && savedPassword){
+existingBtn.style.display = "block";
+}
 
-  const username = usernameInput.value;
-  const password = passwordInput.value;
+};
 
-  alert(`Logged in as ${username}`);
+/* Form submit */
+form.addEventListener("submit", function(e){
 
-  if (checkbox.checked) {
-    localStorage.setItem("username", username);
-    localStorage.setItem("password", password);
-    existingBtn.style.display = "inline-block";
-  } else {
-    localStorage.removeItem("username");
-    localStorage.removeItem("password");
-    existingBtn.style.display = "none";
-  }
+e.preventDefault();
+
+const username = usernameInput.value;
+const password = passwordInput.value;
+
+alert(`Logged in as ${username}`);
+
+if(checkbox.checked){
+
+localStorage.setItem("username", username);
+localStorage.setItem("password", password);
+
+existingBtn.style.display = "block";
+
+}else{
+
+localStorage.removeItem("username");
+localStorage.removeItem("password");
+
+existingBtn.style.display = "none";
+
+}
+
 });
 
 /* Login as existing user */
-existingBtn.addEventListener("click", () => {
-  const savedUsername = localStorage.getItem("username");
 
-  if (savedUsername) {
-    alert(`Logged in as ${savedUsername}`);
-  }
+existingBtn.addEventListener("click", function(){
+
+const savedUsername = localStorage.getItem("username");
+
+if(savedUsername){
+alert(`Logged in as ${savedUsername}`);
+}
+
 });
